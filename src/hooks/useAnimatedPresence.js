@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function useAnimatedPresence(isOpen, duration = 260) {
+export default function useAnimatedPresence(isOpen, duration = 220) {
   const [rendered, setRendered] = useState(isOpen);
   const [shown, setShown] = useState(false);
 

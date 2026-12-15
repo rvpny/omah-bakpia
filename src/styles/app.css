@@ -638,8 +638,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: color-mix(in oklab, var(--color-ink) 45%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in oklab, var(--color-ink) 42%, transparent);
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
@@ -665,18 +664,18 @@
   background: var(--color-paper);
   border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--color-ink) 14%, transparent);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   opacity: 0;
-  transform: translateX(20px) scale(0.985);
-  transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+  transform: translate3d(16px, 0, 0);
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
 }
 
 .backdrop[data-state="open"] .drawer {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 .modal-panel {
@@ -926,19 +925,18 @@
   background: var(--color-paper);
   border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--color-ink) 14%, transparent);
   display: flex;
   flex-direction: column;
   max-height: 440px;
   opacity: 0;
-  transform: translateY(14px) scale(0.97);
-  transform-origin: bottom right;
-  transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+  transform: translate3d(0, 12px, 0);
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
 }
 
 .chat-box[data-state="open"] {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
 .chat-box__head {
