@@ -133,7 +133,7 @@ export default function CartCheckoutDrawer({
                 ))}
               </ul>
 
-              <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: 'var(--space-md)' }}>
+              <form className="checkout-form" onSubmit={handleSubmit} noValidate>
                 <div className="field-group">
                   <label htmlFor="chk-name">Nama penerima</label>
                   <input
