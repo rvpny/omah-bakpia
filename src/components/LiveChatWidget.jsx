@@ -3,6 +3,7 @@ import { MessageSquare, Send, X } from 'lucide-react';
 
 export default function LiveChatWidget({
   open,
+  hideFab,
   onToggle,
   messages,
   onSendMessage,
@@ -19,16 +20,18 @@ export default function LiveChatWidget({
 
   return (
     <>
-      <button
-        type="button"
-        className="btn btn--quiet chat-fab"
-        onClick={onToggle}
-        aria-expanded={open}
-        aria-label={open ? 'Tutup live chat' : 'Buka live chat'}
-      >
-        <MessageSquare size={16} strokeWidth={1.5} aria-hidden="true" />
-        <span>Live chat</span>
-      </button>
+      {!hideFab && (
+        <button
+          type="button"
+          className="btn btn--quiet chat-fab"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-label={open ? 'Tutup live chat' : 'Buka live chat'}
+        >
+          <MessageSquare size={16} strokeWidth={1.5} aria-hidden="true" />
+          <span>Live chat</span>
+        </button>
+      )}
 
       {open && (
         <aside className="chat-box" aria-label="Obrolan langsung dengan dapur">

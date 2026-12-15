@@ -1,10 +1,9 @@
-import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 
 const NAV_LINKS = [
+  { id: 'pengiriman', label: 'Pengiriman' },
   { id: 'katalog', label: 'Katalog' },
   { id: 'proses', label: 'Proses dapur' },
-  { id: 'pengiriman', label: 'Pengiriman' },
   { id: 'lokasi', label: 'Jadwal & lokasi' },
 ];
 
@@ -13,15 +12,16 @@ export default function Navbar({
   activeSection,
   onScrollTo,
   cartCount,
+  mobileOpen,
+  onOpenMobileMenu,
+  onCloseMobileMenu,
   onOpenCart,
   onOpenTracker,
   onOpenAdmin,
 }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
   const handleLink = (e, id) => {
     e.preventDefault();
-    setMobileOpen(false);
+    onCloseMobileMenu();
     onScrollTo(id);
   };
 
@@ -107,7 +107,7 @@ export default function Navbar({
             className="btn btn--quiet mobile-menu-btn"
             aria-label="Buka menu navigasi"
             aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(true)}
+            onClick={onOpenMobileMenu}
           >
             <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -115,15 +115,21 @@ export default function Navbar({
       </header>
 
       {mobileOpen && (
-        <div className="backdrop" role="dialog" aria-modal="true" aria-label="Menu navigasi">
-          <div className="drawer">
+        <div
+          className="backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu navigasi"
+          onClick={onCloseMobileMenu}
+        >
+          <div className="drawer" onClick={(e) => e.stopPropagation()}>
             <div className="drawer__head">
               <span className="brand-mark">{siteContent.brandName}</span>
               <button
                 type="button"
                 className="btn btn--quiet"
                 aria-label="Tutup menu"
-                onClick={() => setMobileOpen(false)}
+                onClick={onCloseMobileMenu}
               >
                 <X size={18} strokeWidth={1.5} aria-hidden="true" />
               </button>
@@ -143,7 +149,7 @@ export default function Navbar({
                 type="button"
                 className="btn btn--quiet"
                 onClick={() => {
-                  setMobileOpen(false);
+                  onCloseMobileMenu();
                   onOpenTracker();
                 }}
               >
@@ -153,7 +159,7 @@ export default function Navbar({
                 type="button"
                 className="btn btn--quiet"
                 onClick={() => {
-                  setMobileOpen(false);
+                  onCloseMobileMenu();
                   onOpenCart();
                 }}
               >
@@ -163,7 +169,7 @@ export default function Navbar({
                 type="button"
                 className="btn btn--quiet"
                 onClick={() => {
-                  setMobileOpen(false);
+                  onCloseMobileMenu();
                   onOpenAdmin();
                 }}
               >

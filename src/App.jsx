@@ -46,11 +46,40 @@ export default function App() {
   );
   const [cart, setCart] = useState([]);
 
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutDraft, setCheckoutDraft] = useState(null);
   const [trackerOpen, setTrackerOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
+
+  const openMobileMenu = () => {
+    setCartOpen(false);
+    setTrackerOpen(false);
+    setChatOpen(false);
+    setMobileMenuOpen(true);
+  };
+
+  const openCart = () => {
+    setMobileMenuOpen(false);
+    setTrackerOpen(false);
+    setChatOpen(false);
+    setCartOpen(true);
+  };
+
+  const openTracker = () => {
+    setMobileMenuOpen(false);
+    setCartOpen(false);
+    setChatOpen(false);
+    setTrackerOpen(true);
+  };
+
+  const toggleChat = () => {
+    setMobileMenuOpen(false);
+    setCartOpen(false);
+    setTrackerOpen(false);
+    setChatOpen((o) => !o);
+  };
 
   useEffect(() => {
     localStorage.setItem('ob_content', JSON.stringify(siteContent));
@@ -78,6 +107,13 @@ export default function App() {
     if (adminMode) return;
     const ids = ['beranda', 'pengiriman', 'katalog', 'proses', 'lokasi'];
     const handleScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24
+      ) {
+        setActiveSection('lokasi');
+        return;
+      }
       const y = window.scrollY + 140;
       for (let i = ids.length - 1; i >= 0; i--) {
         const el = document.getElementById(ids[i]);
@@ -229,9 +265,17 @@ export default function App() {
         activeSection={activeSection}
         onScrollTo={scrollToSection}
         cartCount={cartCount}
-        onOpenCart={() => setCartOpen(true)}
-        onOpenTracker={() => setTrackerOpen(true)}
-        onOpenAdmin={() => setAdminMode(true)}
+        mobileOpen={mobileMenuOpen}
+        onOpenMobileMenu={openMobileMenu}
+        onCloseMobileMenu={() => setMobileMenuOpen(false)}
+        onOpenCart={openCart}
+        onOpenTracker={openTracker}
+        onOpenAdmin={() => {
+          setMobileMenuOpen(false);
+          setCartOpen(false);
+          setChatOpen(false);
+          setAdminMode(true);
+        }}
       />
 
       <main>
@@ -241,15 +285,25 @@ export default function App() {
         <CraftProcess />
         <VisitSection
           siteContent={siteContent}
-          onOpenChat={() => setChatOpen(true)}
+          onOpenChat={() => {
+            setMobileMenuOpen(false);
+            setCartOpen(false);
+            setTrackerOpen(false);
+            setChatOpen(true);
+          }}
         />
       </main>
 
       <Footer
         siteContent={siteContent}
         onScrollTo={scrollToSection}
-        onOpenAdmin={() => setAdminMode(true)}
-        onOpenTracker={() => setTrackerOpen(true)}
+        onOpenAdmin={() => {
+          setMobileMenuOpen(false);
+          setCartOpen(false);
+          setChatOpen(false);
+          setAdminMode(true);
+        }}
+        onOpenTracker={openTracker}
       />
 
       <CartCheckoutDrawer
@@ -275,7 +329,8 @@ export default function App() {
 
       <LiveChatWidget
         open={chatOpen}
-        onToggle={() => setChatOpen((o) => !o)}
+        hideFab={mobileMenuOpen || cartOpen || trackerOpen || Boolean(checkoutDraft)}
+        onToggle={toggleChat}
         messages={chatMessages}
         onSendMessage={handleSendUserChat}
       />

@@ -71,8 +71,9 @@ export default function CartCheckoutDrawer({
       role="dialog"
       aria-modal="true"
       aria-label="Keranjang belanja dan kalkulator ongkir"
+      onClick={onClose}
     >
-      <div className="drawer">
+      <div className="drawer" onClick={(e) => e.stopPropagation()}>
         <div className="drawer__head">
           <h3>Keranjang &amp; Ongkos Kirim</h3>
           <button

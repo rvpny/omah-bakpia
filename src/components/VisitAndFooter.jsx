@@ -116,17 +116,7 @@ export function Footer({ siteContent, onScrollTo, onOpenAdmin, onOpenTracker }) 
 
         <div className="site-footer__bottom">
           <span>{siteContent.address}</span>
-          <p className="site-footer__credits" data-credits>
-            Photographs:{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg" target="_blank" rel="noopener noreferrer">Shixart1985</a> (CC BY 2.0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Kneading_bread_by_hand.jpg" target="_blank" rel="noopener noreferrer">Anna.Massini</a> (CC BY 4.0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Castella_002.jpg" target="_blank" rel="noopener noreferrer">Ocdp</a> (CC0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:G%C3%A2teau_sur_un_plateau_au_B%C3%A9nin_01.jpg" target="_blank" rel="noopener noreferrer">Adoscam</a> (CC BY-SA 4.0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg" target="_blank" rel="noopener noreferrer">W.carter</a> (CC0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Aldea_dessert_plating.jpg" target="_blank" rel="noopener noreferrer">Edsel Little</a> (CC BY-SA 2.0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg" target="_blank" rel="noopener noreferrer">Irvan Ary Maulana</a> (CC BY-SA 4.0),{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg" target="_blank" rel="noopener noreferrer">Ssemmanda will</a> (CC BY-SA 4.0)
-          </p>
+          <span>{siteContent.hours}</span>
         </div>
       </div>
     </footer>

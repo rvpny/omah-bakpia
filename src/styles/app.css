@@ -590,31 +590,36 @@
   color: var(--color-ink-2);
 }
 
-/* Drawers, Modals & Live Chat */
+/* Drawers, Side Pop-ups, Modals & Live Chat */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
   background: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  backdrop-filter: blur(2px);
   display: flex;
   justify-content: flex-end;
+  align-items: flex-start;
+  padding: var(--space-md);
 }
 
 .backdrop--center {
   justify-content: center;
   align-items: center;
-  padding: var(--space-md);
 }
 
 .drawer {
   width: 100%;
-  max-width: 480px;
-  height: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 2 * var(--space-md));
   background: var(--color-paper);
-  border-left: var(--rule-hair) solid var(--color-rule);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overflow-x: clip;
 }
 
 .modal-panel {
@@ -808,6 +813,16 @@
   right: var(--space-lg);
   bottom: var(--space-lg);
   z-index: var(--z-sticky);
+  background: color-mix(in oklab, var(--color-paper) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: color-mix(in oklab, var(--color-ink) 24%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-fab:hover {
+  background: color-mix(in oklab, var(--color-paper-2) 86%, transparent);
+  border-color: var(--color-ink);
 }
 
 .chat-box {
