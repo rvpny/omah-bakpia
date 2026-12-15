@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { COURIERS, SHIPPING_CITIES } from '../data/storeData';
+import useAnimatedPresence from '../hooks/useAnimatedPresence';
 
 const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
@@ -18,8 +19,9 @@ export default function CartCheckoutDrawer({
   const [courierId, setCourierId] = useState(COURIERS[0].id);
   const [address, setAddress] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const { rendered, shown } = useAnimatedPresence(open, 260);
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   const selectedCity = SHIPPING_CITIES.find((c) => c.id === cityId) || SHIPPING_CITIES[0];
   const availableCouriers = COURIERS.filter(
@@ -68,6 +70,7 @@ export default function CartCheckoutDrawer({
   return (
     <div
       className="backdrop"
+      data-state={shown ? 'open' : 'closed'}
       role="dialog"
       aria-modal="true"
       aria-label="Keranjang belanja dan kalkulator ongkir"

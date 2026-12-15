@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
+import useAnimatedPresence from '../hooks/useAnimatedPresence';
 
 const NAV_LINKS = [
   { id: 'pengiriman', label: 'Pengiriman' },
@@ -19,6 +21,31 @@ export default function Navbar({
   onOpenTracker,
   onOpenAdmin,
 }) {
+  const navLinksRef = useRef(null);
+  const linkRefs = useRef({});
+  const [indicator, setIndicator] = useState({ x: 0, width: 0, visible: false });
+  const { rendered: mobileRendered, shown: mobileShown } = useAnimatedPresence(mobileOpen, 260);
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const container = navLinksRef.current;
+      const activeEl = linkRefs.current[activeSection];
+      if (!container || !activeEl) {
+        setIndicator((prev) => ({ ...prev, visible: false }));
+        return;
+      }
+      setIndicator({
+        x: activeEl.offsetLeft,
+        width: activeEl.offsetWidth,
+        visible: true,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeSection]);
+
   const handleLink = (e, id) => {
     e.preventDefault();
     onCloseMobileMenu();
@@ -67,10 +94,13 @@ export default function Navbar({
             <span>{siteContent.brandName}</span>
           </a>
 
-          <nav className="site-nav__links" aria-label="Navigasi utama">
+          <nav ref={navLinksRef} className="site-nav__links" aria-label="Navigasi utama">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.id}
+                ref={(el) => {
+                  linkRefs.current[item.id] = el;
+                }}
                 href={`#${item.id}`}
                 onClick={(e) => handleLink(e, item.id)}
                 className={`site-nav__link ${
@@ -80,6 +110,14 @@ export default function Navbar({
                 {item.label}
               </a>
             ))}
+            <span
+              className="site-nav__indicator"
+              aria-hidden="true"
+              style={{
+                opacity: indicator.visible ? 1 : 0,
+                transform: `translateX(${indicator.x}px) scaleX(${indicator.width / 100})`,
+              }}
+            />
           </nav>
 
           <div className="site-nav__actions">
@@ -114,9 +152,10 @@ export default function Navbar({
         </div>
       </header>
 
-      {mobileOpen && (
+      {mobileRendered && (
         <div
           className="backdrop"
+          data-state={mobileShown ? 'open' : 'closed'}
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi"

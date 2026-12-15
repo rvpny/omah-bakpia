@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MessageSquare, Send, X } from 'lucide-react';
+import useAnimatedPresence from '../hooks/useAnimatedPresence';
 
 export default function LiveChatWidget({
   open,
@@ -9,6 +10,7 @@ export default function LiveChatWidget({
   onSendMessage,
 }) {
   const [draft, setDraft] = useState('');
+  const { rendered, shown } = useAnimatedPresence(open, 240);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -33,8 +35,12 @@ export default function LiveChatWidget({
         </button>
       )}
 
-      {open && (
-        <aside className="chat-box" aria-label="Obrolan langsung dengan dapur">
+      {rendered && (
+        <aside
+          className="chat-box"
+          data-state={shown ? 'open' : 'closed'}
+          aria-label="Obrolan langsung dengan dapur"
+        >
           <div className="chat-box__head">
             <strong>Live chat Omah Bakpia</strong>
             <button
