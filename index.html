@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omah Bakpia: Bakpia Panggang dan Kue Tradisional Kotagede, Yogyakarta</title>
+    <meta
+      name="description"
+      content="Bakpia panggang hangat dan jajanan khas Kotagede, Yogyakarta dengan pengiriman otomatis seluruh Indonesia serta pembayaran QRIS, Virtual Account, dan E-Wallet."
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p data-credits>
+        Photographs:
+        <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a> (CC BY 2.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Kneading_bread_by_hand.jpg">Anna.Massini</a> (CC BY 4.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Castella_002.jpg">Ocdp</a> (CC0),
+        <a href="https://commons.wikimedia.org/wiki/File:G%C3%A2teau_sur_un_plateau_au_B%C3%A9nin_01.jpg">Adoscam</a> (CC BY-SA 4.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg">W.carter</a> (CC0),
+        <a href="https://commons.wikimedia.org/wiki/File:Aldea_dessert_plating.jpg">Edsel Little</a> (CC BY-SA 2.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg">Irvan Ary Maulana</a> (CC BY-SA 4.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg">Ssemmanda will</a> (CC BY-SA 4.0)
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.hallmarkSlots = (m) => {
+        for (const [k, v] of Object.entries(m)) {
+          const s = document.querySelector(`[data-slot="${k}"]`);
+          if (!s) continue;
+          const im = new Image();
+          im.src = typeof v === 'string' ? v : v.src;
+          im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+          s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+          s.prepend(im);
+        }
+      };
+      document.querySelectorAll('[data-slot] img').forEach((i) => {
+        if (i.complete && !i.naturalWidth) i.remove();
+        else i.addEventListener('error', () => i.remove(), { once: true });
+      });
+    </script>
+  </body>
+</html>
