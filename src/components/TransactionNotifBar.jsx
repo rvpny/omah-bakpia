@@ -75,7 +75,7 @@ export function TransactionTrackerModal({ open, orders, onClose }) {
               </div>
               <div className="summary-row summary-row--total">
                 <span>Total</span>
-                <span>{formatRp(latest.total)}</span>
+                <span className="num">{formatRp(latest.total)}</span>
               </div>
             </div>
 

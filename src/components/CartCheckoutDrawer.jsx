@@ -214,15 +214,15 @@ export default function CartCheckoutDrawer({
                 <div className="summary-box">
                   <div className="summary-row">
                     <span>Subtotal ({chargeableKg} kg)</span>
-                    <span>{formatRp(subtotal)}</span>
+                    <span className="num">{formatRp(subtotal)}</span>
                   </div>
                   <div className="summary-row">
                     <span>Ongkir ({selectedCourier.name})</span>
-                    <span>{formatRp(shippingCost)}</span>
+                    <span className="num">{formatRp(shippingCost)}</span>
                   </div>
                   <div className="summary-row summary-row--total">
                     <span>Total bayar</span>
-                    <span>{formatRp(grandTotal)}</span>
+                    <span className="num">{formatRp(grandTotal)}</span>
                   </div>
                 </div>
 
